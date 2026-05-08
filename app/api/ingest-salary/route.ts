@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { ingestSalarySchema } from '@/lib/validations';
-import { determineLevel, normalizeCompany } from '@/lib/leveling';
+import { resolveLevel, normalizeCompany } from '@/lib/leveling';
 
 export async function POST(req: Request) {
   try {
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
     
     // Normalize and compute
     const normalizedCompany = normalizeCompany(data.company);
-    const unifiedLevel = determineLevel(data.role);
+    const unifiedLevel = resolveLevel(data.level, data.role);
     
     // Strict requirement: TC = Base + Bonus + Stock
     const computedTC = data.baseSalary + data.bonus + data.stock;
